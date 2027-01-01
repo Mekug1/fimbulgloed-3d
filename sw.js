@@ -1,5 +1,5 @@
 /* Newest version first; the stored copy is used when there is no network, or it is too slow. */
-const C='fimbulgloed-1',F=['./','skal.js','skal.css','three.min.js','ikon-180.png','ikon-512.png','skrift/skrift.css','skrift/jacquard12-latin.woff2','skrift/jersey15-latin.woff2'];
+const C='fimbulgloed-2',F=['./','skal.js','skal.css','three.min.js','ikon-180.png','ikon-512.png','skrift/skrift.css','skrift/grenze-gotisch-500.woff2','skrift/alegreya-sans-500.woff2','skrift/alegreya-sans-800.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
