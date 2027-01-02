@@ -15,14 +15,14 @@ function ind(o){const n=best();if(n&&n.runs)ls.setItem(OLD,JSON.stringify(n));co
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 addEventListener('DOMContentLoaded',()=>{const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
- const aab=mk('button','','Flyt fremskridt');aab.id='flyt';document.querySelector('#title .stk').append(aab);
- const v=mk('div');v.id='flytv';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-label','Flyt fremskridt');
- const txt=mk('textarea');txt.placeholder='Indsæt din kode her';txt.setAttribute('aria-label','Kode');txt.autocapitalize='off';txt.spellcheck=false;txt.autocomplete='off';
- const sv=mk('p');sv.setAttribute('role','status');const hent=mk('button','btn','Hent fremskridt'),kop=mk('button','btn alt','Kopiér min kode'),luk=mk('button','btn alt','Luk');
- v.append(mk('b','','Flyt fremskridt'),mk('p','','En kode rummer hele dit spil: niveau, udstyr og sølv.'),txt,hent,kop,sv,luk);document.body.append(v);
+ const aab=mk('button','',(EN?"Move progress":'Flyt fremskridt'));aab.id='flyt';document.querySelector('#title .stk').append(aab);
+ const v=mk('div');v.id='flytv';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-label',(EN?"Move progress":'Flyt fremskridt'));
+ const txt=mk('textarea');txt.placeholder=(EN?"Paste your code here":'Indsæt din kode her');txt.setAttribute('aria-label',(EN?"Code":'Kode'));txt.autocapitalize='off';txt.spellcheck=false;txt.autocomplete='off';
+ const sv=mk('p');sv.setAttribute('role','status');const hent=mk('button','btn',(EN?"Load progress":'Hent fremskridt')),kop=mk('button','btn alt',(EN?"Copy my code":'Kopiér min kode')),luk=mk('button','btn alt',(EN?"Close":'Luk'));
+ v.append(mk('b','',(EN?"Move progress":'Flyt fremskridt')),mk('p','',(EN?"A code holds your whole game: level, gear and silver.":'En kode rummer hele dit spil: niveau, udstyr og sølv.')),txt,hent,kop,sv,luk);document.body.append(v);
  for(const e of['touchstart','touchmove','pointerdown','keydown','keyup'])v.addEventListener(e,x=>x.stopPropagation());
- let sikker=null;aab.onclick=()=>{v.hidden=false;sv.textContent='';txt.value='';sikker=null;hent.textContent='Hent fremskridt'};luk.onclick=()=>{v.hidden=true};txt.oninput=()=>{sikker=null;hent.textContent='Hent fremskridt'};
- hent.onclick=async()=>{let o;try{o=await ud(txt.value)}catch(e){sv.textContent='Koden kan ikke læses. Kopiér hele koden, og prøv igen.';return}
-  const n=best();if(n&&n.runs&&!ahead(o,n)&&sikker!==txt.value){sikker=txt.value;sv.textContent='Koden er niveau '+o.lvl+', men du er allerede niveau '+n.lvl+' her.';hent.textContent='Erstat alligevel';return}ind(o)};
- kop.onclick=async()=>{const n=best();if(!n){sv.textContent='Der er ingen fremskridt her endnu.';return}const k=await pak(JSON.stringify(n));try{await navigator.clipboard.writeText(k);sv.textContent='Koden er kopieret (niveau '+n.lvl+').'}catch(e){txt.value=k;txt.select();sv.textContent='Kopiér koden i feltet.'}}});
+ let sikker=null;aab.onclick=()=>{v.hidden=false;sv.textContent='';txt.value='';sikker=null;hent.textContent=(EN?"Load progress":'Hent fremskridt')};luk.onclick=()=>{v.hidden=true};txt.oninput=()=>{sikker=null;hent.textContent=(EN?"Load progress":'Hent fremskridt')};
+ hent.onclick=async()=>{let o;try{o=await ud(txt.value)}catch(e){sv.textContent=(EN?"The code cannot be read. Copy the whole code and try again.":'Koden kan ikke læses. Kopiér hele koden, og prøv igen.');return}
+  const n=best();if(n&&n.runs&&!ahead(o,n)&&sikker!==txt.value){sikker=txt.value;sv.textContent=(EN?"The code is level ":'Koden er niveau ')+o.lvl+(EN?", but you are already level ":', men du er allerede niveau ')+n.lvl+(EN?" here.":' her.');hent.textContent=(EN?"Replace anyway":'Erstat alligevel');return}ind(o)};
+ kop.onclick=async()=>{const n=best();if(!n){sv.textContent=(EN?"There is no progress here yet.":'Der er ingen fremskridt her endnu.');return}const k=await pak(JSON.stringify(n));try{await navigator.clipboard.writeText(k);sv.textContent=(EN?"Code copied (level ":'Koden er kopieret (niveau ')+n.lvl+').'}catch(e){txt.value=k;txt.select();sv.textContent=(EN?"Copy the code in the box.":'Kopiér koden i feltet.')}}});
 self.FG_FLYT={pak,ud}})();
